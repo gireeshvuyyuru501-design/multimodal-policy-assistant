@@ -24,4 +24,4 @@ Actual captured terminal output: [demo/demo-output.txt](demo/demo-output.txt).
 
 ## Scope
 
-The passing default run uses a deterministic synthetic OCR transcript, not live image OCR. The optional image OCR check is pending because Tesseract is not available on `PATH` in this environment. If installed, run `python demo.py --image sample-policy-page.png`. PDF rendering, confidence estimates, and general layout extraction are outside this demo.
+The passing default run uses a deterministic synthetic OCR transcript, not live image OCR. Image OCR is pending on Windows because Tesseract is not available on `PATH`. If installed, run `python demo.py --image sample-policy-page.png`. PDF rendering, confidence estimates, and general layout extraction are outside this demo.

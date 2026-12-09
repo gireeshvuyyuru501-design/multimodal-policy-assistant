@@ -1,33 +1,27 @@
 # Multimodal Policy Assistant
 
-Raster-page text and row extraction, page citations, and abstention. Optional Tesseract integration.
+A local demonstration of extracting a policy row from page text, citing its page, and abstaining when the requested evidence is missing.
 
-## Run and verify
+## Tech stack
 
-Use Python 3.10 or newer. From this folder run:
+- Python 3.10+
+- Python standard library: `argparse`, `re`, and `subprocess`
+- Optional local Tesseract OCR integration for image input
+
+## Run
+
+From this project folder:
 
 ```powershell
 python demo.py
 ```
 
-The default run uses the Python standard library and synthetic data. It raises an error if a check fails.
+## Verified result
 
-## Verified demo output
+The transcript-based demo passed: it returned page 1, Supervisor approval, and the rule Before submission, and confirmed the missing-evidence control. `python -m compileall -q demo.py` also passed.
 
-```text
-Mode: synthetic OCR transcript fixture
-{'page': 1, 'approval': 'Supervisor', 'rule': 'Before submission'}
-PASS: exact row, page citation, and missing-evidence control
-```
+Actual captured terminal output: [demo/demo-output.txt](demo/demo-output.txt).
 
 ## Scope
 
-Default verification uses a synthetic OCR transcript. Optional --image invokes local Tesseract on a user-provided raster page. PDF rendering, field confidence, and general layout extraction are outside this demo.
-
-## Publish
-
-Follow [COPILOT_HANDOFF.md](COPILOT_HANDOFF.md).
-
-## Verified OCR run
-
-With Tesseract on PATH, run `python demo.py --image sample-policy-page.png`. The included synthetic raster page returned page 1, Supervisor, and Before submission.
+The passing default run uses a deterministic synthetic OCR transcript, not live image OCR. The optional image OCR check is pending because Tesseract is not available on `PATH` in this environment. If installed, run `python demo.py --image sample-policy-page.png`. PDF rendering, confidence estimates, and general layout extraction are outside this demo.

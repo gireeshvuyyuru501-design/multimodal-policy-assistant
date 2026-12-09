@@ -1,0 +1,3 @@
+Mode: synthetic OCR transcript fixture
+{'page': 1, 'approval': 'Supervisor', 'rule': 'Before submission'}
+PASS: exact row, page citation, and missing-evidence control
